@@ -73,10 +73,10 @@ export function Hero() {
       />
 
       <Container>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 lg:items-center">
-          {/* Left Column: Heading, copy, CTAs, and live suite workflow switcher */}
-          <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.1rem] font-extrabold tracking-tight text-foreground leading-[1.08]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
+          {/* Left Column: Heading, copy, CTAs */}
+          <div className="lg:col-span-6 flex flex-col items-start text-left">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-foreground leading-[1.1]">
               Architecting{" "}
               <span className="bg-[linear-gradient(to_right,#f1384a,#fac316,#009cb4,#fac316,#f1384a)] bg-[size:200%_auto] bg-clip-text text-transparent animate-gradient-flow drop-shadow-[0_0_15px_rgba(0,156,180,0.18)] dark:drop-shadow-[0_0_20px_rgba(0,156,180,0.3)]">
                 Connected Enterprises
@@ -119,8 +119,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Expanded 7-Col Interactive Browser Slider */}
-          <div className="lg:col-span-7 w-full flex justify-center">
+          {/* Right Column: Interactive Browser Slider */}
+          <div className="lg:col-span-6 w-full flex justify-center">
             <HeroProjectsSlider
               activeIndex={activeSlideIndex}
               onSelectIndex={setActiveSlideIndex}
