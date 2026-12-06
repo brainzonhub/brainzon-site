@@ -35,7 +35,9 @@ export interface ProjectSlide {
   borderHover: string;
 }
 
-const PROJECT_SLIDES: ProjectSlide[] = [
+const SLIDE_ORDER: ProductSlug[] = ["brainmkt", "braincrm", "brainerp", "brainbooks"];
+
+const RAW_PROJECT_SLIDES: ProjectSlide[] = [
   {
     id: "brainerp",
     name: "BrainERP",
@@ -47,7 +49,7 @@ const PROJECT_SLIDES: ProjectSlide[] = [
     metricIcon: TrendingUp,
     url: "app.brainzon.com/erp/dashboard",
     href: "/products/brainerp",
-    image: "/images/dashboards/brainerp-dashboard.jpg",
+    image: "/images/dashboards/brainerp-dashboard-v2.jpg",
     themeColor: "#009cb4",
     glowColor: "rgba(0, 156, 180, 0.28)",
     borderHover: "hover:border-[#009cb4]/60",
@@ -63,7 +65,7 @@ const PROJECT_SLIDES: ProjectSlide[] = [
     metricIcon: Zap,
     url: "app.brainzon.com/crm/workspace",
     href: "/products/braincrm",
-    image: "/images/dashboards/braincrm-dashboard.jpg",
+    image: "/images/dashboards/braincrm-dashboard-v2.jpg",
     themeColor: "#f1384a",
     glowColor: "rgba(241, 56, 74, 0.28)",
     borderHover: "hover:border-[#f1384a]/60",
@@ -79,7 +81,7 @@ const PROJECT_SLIDES: ProjectSlide[] = [
     metricIcon: Sparkles,
     url: "app.brainzon.com/mkt/workspace",
     href: "/products/brainmkt",
-    image: "/images/dashboards/brainmkt-dashboard.jpg",
+    image: "/images/dashboards/brainmkt-dashboard-v2.jpg",
     themeColor: "#fac316",
     glowColor: "rgba(250, 195, 22, 0.28)",
     borderHover: "hover:border-[#fac316]/60",
@@ -95,12 +97,16 @@ const PROJECT_SLIDES: ProjectSlide[] = [
     metricIcon: TrendingUp,
     url: "app.brainzon.com/books/dashboard",
     href: "/products/brainbooks",
-    image: "/images/dashboards/brainbooks-dashboard.png",
+    image: "/images/dashboards/brainbooks-dashboard-v2.png",
     themeColor: "#0065bd",
     glowColor: "rgba(0, 101, 189, 0.28)",
     borderHover: "hover:border-[#0065bd]/60",
   },
 ];
+
+const PROJECT_SLIDES: ProjectSlide[] = [...RAW_PROJECT_SLIDES].sort(
+  (a, b) => SLIDE_ORDER.indexOf(a.id) - SLIDE_ORDER.indexOf(b.id)
+);
 
 const SLIDE_DURATION = 5500; // 5.5 seconds
 
@@ -291,7 +297,7 @@ export function HeroProjectsSlider({ className }: HeroProjectsSliderProps) {
         </div>
 
         {/* Dashboard Screenshot Preview Area */}
-        <div className="relative aspect-[16/9] w-full bg-slate-100 dark:bg-slate-900 overflow-hidden group/canvas">
+        <div className="relative aspect-[2/1] w-full bg-slate-900 overflow-hidden group/canvas">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeProject.id}
@@ -314,7 +320,7 @@ export function HeroProjectsSlider({ className }: HeroProjectsSliderProps) {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   priority
                   unoptimized
-                  className="object-cover object-top w-full h-full transition-transform duration-500 group-hover/canvas:scale-[1.015]"
+                  className="object-cover object-left-top w-full h-full transition-transform duration-500 group-hover/canvas:scale-[1.015]"
                 />
 
                 {/* Subtle Vignette Overlay for border definition */}
