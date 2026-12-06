@@ -2,63 +2,219 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   ArrowRight, 
+  ArrowUpRight,
   ShieldCheck, 
   Database, 
   Users,
   Cpu, 
-  GitBranch 
+  GitBranch,
+  Zap,
+  Layers,
+  CheckCircle2,
+  type LucideIcon
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { HeroProjectsSlider, PROJECT_SLIDES } from "@/components/sections/HeroProjectsSlider";
 import { cn } from "@/lib/utils";
 
-const architecturePillars = [
+interface PillarWorkflow {
+  id: string;
+  label: string;
+  trigger: string;
+  engine: string;
+  output: string;
+}
+
+interface ArchitecturePillar {
+  id: string;
+  step: string;
+  slideId: string | null;
+  title: string;
+  layerTag: string;
+  description: string;
+  icon: LucideIcon;
+  accentHex: string;
+  iconBoxClass: string;
+  href: string;
+  ctaLabel: string;
+  metric: string;
+  workflows: PillarWorkflow[];
+}
+
+const architecturePillars: ArchitecturePillar[] = [
   {
     id: "erp",
+    step: "01",
     slideId: "brainerp",
     title: "ERP & Operations",
-    description: "Finance, inventory, and supply chain synchronized on a real-time ledger.",
+    layerTag: "BrainERP Core",
+    description: "Finance, multi-warehouse inventory, and supply chain synchronized on a real-time ledger.",
     icon: Database,
-    color: "primary" as const,
+    accentHex: "#009cb4",
+    iconBoxClass: "bg-[#009cb4]/10 border-[#009cb4]/25 text-[#009cb4]",
     href: "/products/brainerp",
+    ctaLabel: "Explore BrainERP",
     metric: "99.99% Availability",
+    workflows: [
+      {
+        id: "order-fulfillment",
+        label: "Order-to-Fulfillment",
+        trigger: "Deal Closed-Won in BrainCRM",
+        engine: "Reserves multi-warehouse inventory & generates dispatch order",
+        output: "Posts invoice & revenue entries directly to BrainBooks",
+      },
+      {
+        id: "auto-procurement",
+        label: "Automated Procurement",
+        trigger: "SKU drops below warehouse reorder threshold",
+        engine: "Drafts supplier RFQ with approval routing & budget check",
+        output: "Syncs Goods Receipt Note & payable aging in real time",
+      },
+      {
+        id: "live-costing",
+        label: "Real-Time Margin Ledger",
+        trigger: "Warehouse transfer or landed cost entry",
+        engine: "Recalculates weighted average COGS across locations",
+        output: "Updates executive P&L and valuation dashboards",
+      },
+    ],
   },
   {
     id: "crm",
+    step: "02",
     slideId: "braincrm",
     title: "CRM & Growth",
-    description: "Omnichannel customer pipelines, predictive lead scoring, and automated outreach.",
+    layerTag: "BrainCRM Engine",
+    description: "Omnichannel pipelines, server-authoritative quotations, and 1-step lead conversion.",
     icon: Users,
-    color: "secondary" as const,
+    accentHex: "#f1384a",
+    iconBoxClass: "bg-[#f1384a]/10 border-[#f1384a]/25 text-[#f1384a]",
     href: "/products/braincrm",
+    ctaLabel: "Explore BrainCRM",
     metric: "Real-Time Pipeline Sync",
+    workflows: [
+      {
+        id: "lead-conversion",
+        label: "1-Step Lead Conversion",
+        trigger: "Qualified campaign lead synced from BrainMKT",
+        engine: "Commits Contact, Account & Opportunity in one DB transaction",
+        output: "Assigns territory owner & schedules next follow-up SLA",
+      },
+      {
+        id: "server-quotes",
+        label: "Server-Authoritative Quotes",
+        trigger: "Rep configures catalog items & discount rules",
+        engine: "Server calculates exact decimal discounts, VAT & totals",
+        output: "Generates locked revision PDF & updates weighted forecast",
+      },
+      {
+        id: "customer-360",
+        label: "Unified Customer 360",
+        trigger: "Calls, meetings, files, or service escalations",
+        engine: "Correlates all activity onto one tenant-isolated timeline",
+        output: "Triggers overdue alerts before deals go cold",
+      },
+    ],
   },
   {
     id: "ai",
+    step: "03",
     slideId: null,
     title: "AI & Intelligence",
-    description: "Autonomous task agents, enterprise document reasoning, and private secure LLMs.",
+    layerTag: "Private Agent Mesh",
+    description: "Autonomous task agents, enterprise document reasoning, and private tenant-safe LLMs.",
     icon: Cpu,
-    color: "accent" as const,
+    accentHex: "#d97706",
+    iconBoxClass: "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400",
     href: "/solutions/ai",
+    ctaLabel: "Explore AI Solutions",
     metric: "Private Agent Workflows",
+    workflows: [
+      {
+        id: "doc-reasoning",
+        label: "Invoice & Doc Reasoning",
+        trigger: "Supplier PDF invoice or purchase contract uploaded",
+        engine: "Private OCR & LLM extracts line items, tax ID & anomalies",
+        output: "Pre-populates verified voucher draft for human approval",
+      },
+      {
+        id: "deal-copilot",
+        label: "Pipeline Risk Copilot",
+        trigger: "High-value deal stalls for 7+ days without touchpoint",
+        engine: "Synthesizes call history, quotes & stakeholder context",
+        output: "Suggests next action & drafts tailored follow-up",
+      },
+      {
+        id: "ops-triage",
+        label: "Autonomous Ops Triage",
+        trigger: "Cross-module inventory alert or compliance deadline",
+        engine: "Evaluates role permissions & company policy guardrails",
+        output: "Executes bounded workflow with immutable audit log",
+      },
+    ],
   },
   {
     id: "modernization",
+    step: "04",
     slideId: null,
     title: "Legacy Modernization",
-    description: "Refactor legacy monolithic systems into scalable containerized cloud microservices.",
+    layerTag: "Cloud & API Bridge",
+    description: "Refactor monolithic systems into containerized Clean Architecture microservices.",
     icon: GitBranch,
-    color: "primary" as const,
+    accentHex: "#0065bd",
+    iconBoxClass: "bg-[#0065bd]/10 border-[#0065bd]/25 text-[#0065bd] dark:text-sky-400",
     href: "/services/modernization",
+    ctaLabel: "Explore Modernization",
     metric: "Zero-Downtime Migration",
+    workflows: [
+      {
+        id: "api-bridge",
+        label: "Strangler-Fig API Bridge",
+        trigger: "Legacy desktop ERP or siloed SQL database",
+        engine: "Exposes versioned /api/v1 REST contracts & webhook bus",
+        output: "Connects modern Brainzon modules without halting ops",
+      },
+      {
+        id: "cdc-sync",
+        label: "Zero-Downtime Cutover",
+        trigger: "Continuous Change Data Capture stream enabled",
+        engine: "Validates schemas & reconciles parity shadow-reads",
+        output: "Migrates live enterprise workloads with zero data loss",
+      },
+      {
+        id: "clean-arch",
+        label: "Containerized Scale",
+        trigger: "Tightly coupled legacy codebase",
+        engine: "Decomposes into modular Clean Architecture services",
+        output: "Delivers multi-tenant isolation & automated CI/CD",
+      },
+    ],
   },
 ];
 
 export function Hero() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [activePillarIndex, setActivePillarIndex] = useState(0);
+  const [activeWorkflowIndex, setActiveWorkflowIndex] = useState(0);
+
+  const activePillar = architecturePillars[activePillarIndex] ?? architecturePillars[0]!;
+  const activeWorkflow =
+    activePillar.workflows[activeWorkflowIndex] ?? activePillar.workflows[0]!;
+
+  const handleSelectPillar = (index: number) => {
+    setActivePillarIndex(index);
+    setActiveWorkflowIndex(0);
+    const pillar = architecturePillars[index];
+    if (pillar?.slideId) {
+      const slideIdx = PROJECT_SLIDES.findIndex((s) => s.id === pillar.slideId);
+      if (slideIdx !== -1) {
+        setActiveSlideIndex(slideIdx);
+      }
+    }
+  };
 
   return (
     <section className="relative overflow-hidden pt-8 pb-16 md:pt-12 md:pb-20 border-b border-border/40 bg-background transition-colors duration-300">
@@ -128,9 +284,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Hero Architecture Section: One Intelligent Foundation */}
+        {/* Hero Architecture Section: Interactive One Intelligent Foundation */}
         <div className="mt-10 md:mt-14 pt-8 md:pt-10 border-t border-border/40">
-          {/* Header */}
+          {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 text-left">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
@@ -142,8 +298,8 @@ export function Hero() {
               <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
                 One Intelligent Foundation
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-xl">
-                A connected enterprise foundation unifying business operations, customer growth, and AI.
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
+                Click any pillar below to inspect how applications, AI agents, and legacy systems share one real-time data bus.
               </p>
             </div>
 
@@ -156,56 +312,68 @@ export function Hero() {
             </div>
           </div>
 
-          {/* 4 Concise & Interactive Pillar Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {architecturePillars.map((pillar) => {
+          {/* 4 Interactive Pillar Selector Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+            {architecturePillars.map((pillar, idx) => {
               const Icon = pillar.icon;
+              const isSelected = idx === activePillarIndex;
               const matchedSlideIdx = pillar.slideId
                 ? PROJECT_SLIDES.findIndex((s) => s.id === pillar.slideId)
                 : -1;
-              const isSyncedActive = matchedSlideIdx !== -1 && matchedSlideIdx === activeSlideIndex;
+              const isInSlider = matchedSlideIdx !== -1 && matchedSlideIdx === activeSlideIndex;
 
               return (
-                <Link
+                <button
                   key={pillar.id}
-                  href={pillar.href}
-                  onMouseEnter={() => {
-                    if (matchedSlideIdx !== -1) {
-                      setActiveSlideIndex(matchedSlideIdx);
-                    }
-                  }}
+                  type="button"
+                  onClick={() => handleSelectPillar(idx)}
+                  aria-pressed={isSelected}
                   className={cn(
-                    "group relative flex flex-col justify-between p-5 rounded-2xl border bg-card/50 hover:bg-card/90 hover:border-primary/50 hover:-translate-y-1 hover:shadow-md transition-all duration-200 text-left",
-                    isSyncedActive
-                      ? "border-primary/60 bg-card/90 shadow-sm ring-1 ring-primary/20"
-                      : "border-border/60"
+                    "group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer overflow-hidden",
+                    isSelected
+                      ? "border-border bg-card shadow-md"
+                      : "border-border/60 bg-card/45 hover:bg-card/85 hover:border-border"
                   )}
+                  style={
+                    isSelected
+                      ? {
+                          borderColor: pillar.accentHex,
+                          boxShadow: `0 10px 28px -12px ${pillar.accentHex}45`,
+                        }
+                      : undefined
+                  }
                 >
+                  {/* Top Active Accent Bar */}
+                  {isSelected && (
+                    <motion.div
+                      layoutId="active-foundation-bar"
+                      className="absolute top-0 left-0 right-0 h-[3px]"
+                      style={{ backgroundColor: pillar.accentHex }}
+                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                    />
+                  )}
+
                   <div>
-                    {/* Icon + Active Sync / Action Arrow */}
-                    <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <div className={cn(
-                        "flex size-9 items-center justify-center rounded-xl border transition-colors",
-                        pillar.color === "primary" ? "bg-primary/10 border-primary/20 text-primary group-hover:bg-primary/15" :
-                        pillar.color === "secondary" ? "bg-secondary/10 border-secondary/20 text-secondary group-hover:bg-secondary/15" :
-                        "bg-accent/10 border-accent/20 text-amber-600 dark:text-accent group-hover:bg-accent/15"
-                      )}>
-                        <Icon size={18} />
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {isSyncedActive && (
-                          <span className="text-[10px] font-mono font-semibold text-primary">
-                            In Preview
-                          </span>
-                        )}
-                        <span className="inline-flex items-center text-xs text-muted-foreground/60 group-hover:text-primary transition-colors font-medium">
-                          <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-200" />
+                    {/* Step + Icon + Status */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className={cn("flex size-9 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105", pillar.iconBoxClass)}>
+                          <Icon size={17} />
+                        </div>
+                        <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-muted-foreground">
+                          {pillar.step} · {pillar.layerTag}
                         </span>
                       </div>
+
+                      {isInSlider && (
+                        <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                          In Preview
+                        </span>
+                      )}
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors duration-200">
+                    <h3 className="text-sm sm:text-base font-bold text-foreground">
                       {pillar.title}
                     </h3>
 
@@ -215,14 +383,139 @@ export function Hero() {
                     </p>
                   </div>
 
-                  {/* Clean Metric Tag */}
-                  <div className="mt-4 pt-3 border-t border-border/40 flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
-                    <span className="size-1.5 rounded-full bg-emerald-500/80" />
-                    <span>{pillar.metric}</span>
+                  {/* Footer row: Metric + Inspect prompt */}
+                  <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground truncate">
+                      <span
+                        className="size-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: pillar.accentHex }}
+                      />
+                      <span className="truncate">{pillar.metric}</span>
+                    </span>
+                    <span
+                      className={cn(
+                        "text-[10px] font-bold shrink-0 transition-opacity",
+                        isSelected ? "opacity-100" : "opacity-60 group-hover:opacity-100"
+                      )}
+                      style={isSelected ? { color: pillar.accentHex } : undefined}
+                    >
+                      {isSelected ? "Active ↓" : "Inspect →"}
+                    </span>
                   </div>
-                </Link>
+                </button>
               );
             })}
+          </div>
+
+          {/* Interactive Architecture Flow Inspector Panel */}
+          <div className="mt-4 rounded-2xl border border-border/80 bg-card/90 backdrop-blur-md p-4 sm:p-5 shadow-sm">
+            {/* Top Bar: Active Pillar Info + Interactive Scenario Switcher + Direct Page CTA */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-border/50">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold text-white"
+                  style={{ backgroundColor: activePillar.accentHex }}
+                >
+                  <Layers size={11} />
+                  <span>{activePillar.title}</span>
+                </span>
+
+                {/* 3 Selectable Workflow Pills */}
+                <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label={`${activePillar.title} workflows`}>
+                  {activePillar.workflows.map((wf, wfIdx) => {
+                    const isWfActive = wfIdx === activeWorkflowIndex;
+                    return (
+                      <button
+                        key={wf.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isWfActive}
+                        onClick={() => setActiveWorkflowIndex(wfIdx)}
+                        className={cn(
+                          "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border",
+                          isWfActive
+                            ? "bg-background text-foreground font-semibold border-border shadow-xs"
+                            : "bg-surface/60 border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        )}
+                      >
+                        {wf.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Link
+                href={activePillar.href}
+                className="inline-flex items-center gap-1.5 self-start lg:self-auto px-3.5 py-1.5 rounded-lg bg-surface hover:bg-muted border border-border/80 text-xs font-mono font-semibold text-foreground hover:text-primary transition-colors shrink-0"
+              >
+                <span>{activePillar.ctaLabel}</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+
+            {/* Bottom 3-Stage Connected Data-Flow Pipeline */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activePillar.id}-${activeWorkflow.id}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mt-4 grid grid-cols-1 md:grid-cols-11 gap-3 items-stretch"
+              >
+                {/* Step 1: Event Trigger */}
+                <div className="md:col-span-3 rounded-xl border border-border/60 bg-surface/60 p-3.5 flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                    <Zap size={11} style={{ color: activePillar.accentHex }} />
+                    <span>01 · Event Trigger</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
+                    {activeWorkflow.trigger}
+                  </p>
+                </div>
+
+                {/* Flow Arrow 1 */}
+                <div className="hidden md:flex md:col-span-1 items-center justify-center text-muted-foreground/60">
+                  <div className="flex items-center w-full">
+                    <div className="h-[1.5px] flex-1 bg-border/80" />
+                    <ArrowRight size={14} className="shrink-0 mx-0.5" style={{ color: activePillar.accentHex }} />
+                    <div className="h-[1.5px] flex-1 bg-border/80" />
+                  </div>
+                </div>
+
+                {/* Step 2: Unified Engine Processing */}
+                <div className="md:col-span-3 rounded-xl border border-border/60 bg-surface/60 p-3.5 flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                    <Cpu size={11} style={{ color: activePillar.accentHex }} />
+                    <span>02 · Unified Engine</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
+                    {activeWorkflow.engine}
+                  </p>
+                </div>
+
+                {/* Flow Arrow 2 */}
+                <div className="hidden md:flex md:col-span-1 items-center justify-center text-muted-foreground/60">
+                  <div className="flex items-center w-full">
+                    <div className="h-[1.5px] flex-1 bg-border/80" />
+                    <ArrowRight size={14} className="shrink-0 mx-0.5" style={{ color: activePillar.accentHex }} />
+                    <div className="h-[1.5px] flex-1 bg-border/80" />
+                  </div>
+                </div>
+
+                {/* Step 3: Connected Enterprise Outcome */}
+                <div className="md:col-span-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">
+                    <CheckCircle2 size={11} />
+                    <span>03 · Synced Outcome</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
+                    {activeWorkflow.output}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </Container>
